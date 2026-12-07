@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucy O’Brien</title>
+  <meta name="description" content="Lucy O’Brien, actor. New York.">
+  <meta property="og:title" content="Lucy O’Brien">
+  <meta property="og:image" content="img/headshot-red.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Libre+Caslon+Text:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="name" href="index.html">Lucy O’Brien</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="media.html">Media</a>
+      <a href="headshots-resume.html">Headshots &amp; Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="marquee" aria-label="Photos">
+      <!-- Performance photos scroll continuously. To add one, put the file in img/ and copy a line below,
+           changing the file name and the description in alt="". Order here is the order they scroll. -->
+      <div class="track">
+        <img src="img/stage-01.jpg" alt="Lucy O’Brien on stage" width="800" height="1200">
+        <img src="img/stage-02.jpg" alt="Lucy O’Brien on stage" width="1809" height="1200">
+        <img src="img/stage-03.jpg" alt="Lucy O’Brien on stage" width="800" height="1200">
+        <img src="img/stage-04.jpg" alt="Lucy O’Brien on stage" width="1058" height="1200">
+        <img src="img/stage-05.jpg" alt="Lucy O’Brien on stage" width="1799" height="1200">
+        <img src="img/stage-06.jpg" alt="Lucy O’Brien on stage" width="800" height="1200">
+        <img src="img/stage-07.jpg" alt="Lucy O’Brien on stage" width="1275" height="1200">
+        <img src="img/stage-08.jpg" alt="Lucy O’Brien on stage" width="1280" height="853">
+        <img src="img/stage-09.jpg" alt="Lucy O’Brien on stage" width="1280" height="853">
+        <img src="img/stage-10.jpg" alt="Lucy O’Brien on stage" width="1280" height="853">
+        <img src="img/stage-11.jpg" alt="Lucy O’Brien on stage" width="1280" height="853">
+      </div>
+    </section>
+
+    <div class="about">
+      <div class="about-photo" role="img" aria-label="Headshot of Lucy O’Brien"></div>
+      <div>
+        <div class="bio">
+          <p>Lucy O’Brien is an actor and singer based in New York. She is a recent graduate of NYU Tisch School of the Arts, where she earned her BFA in Drama through the New Studio on Broadway, Tisch’s in-house musical theatre studio. She grew up in Annapolis, Maryland, and has been training in acting, singing and dance for more than 15 years.</p>
+          <p>Her favorite roles cover a lot of ground. She has played Julia in The Two Gentlemen of Verona, a lovesick noblewoman who spends half the play disguised as a boy. She has also played Sarraghina in Nine, the lusty earth-mother prostitute drawn from the beach woman in Fellini’s 8½. And she has played Katherine Plummer in Newsies, a young reporter fighting to be taken seriously in a newsroom run by men. Three years of clown training and two years of Shakespeare have left her drawn to roles that take the stakes seriously and still find the laugh, especially in stories about people who refuse to stay in the place they’ve been given.</p>
+          <p>She is a mezzo-soprano trained in both classical and musical theatre singing. In 2019 she won Best Female Vocalist for her role as Ursula in The Little Mermaid. Outside the theatre, she fronted Downside-Up, an 80s prog-rock band that won three Battle of the Bands awards, and she booked a national commercial for Huntington Learning Center. She is an avid cyclist and a devoted Pilates student.</p>
+        </div>
+        <dl class="facts">
+          <dt>Based in</dt><dd>New York, NY</dd>
+          <dt>Training</dt><dd>NYU Tisch School of the Arts, BFA Drama (New Studio on Broadway)</dd>
+          <dt>Voice</dt><dd>Mezzo-Soprano (D3–E6)</dd>
+          <dt>Union</dt><dd>Non-union</dd>
+        </dl>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Lucy O’Brien</span>
+      <span>New York, NY</span>
+    </div>
+  </footer>
+  <script>
+    // Sizes the name so it runs the full width of the page.
+    (function () {
+      var n = document.querySelector('.name');
+      function fit() {
+        n.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(n).fontSize);
+        n.style.fontSize = (size * n.parentNode.clientWidth / n.offsetWidth) + 'px';
+      }
+      fit();
+      if (document.fonts) document.fonts.ready.then(fit);
+      addEventListener('resize', fit);
+    })();
+  </script>
+  <script>
+    // Continuous photo strip: repeats the photos so the loop is seamless,
+    // and sets the speed from the strip's length. Skipped if the visitor
+    // has asked their device to reduce motion.
+    (function () {
+      var track = document.querySelector('.marquee .track');
+      if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      Array.prototype.slice.call(track.children).forEach(function (el) {
+        var copy = el.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.alt = '';
+        track.appendChild(copy);
+      });
+      function speed() {
+        track.style.animationDuration = (track.scrollWidth / 2 / 45) + 's';
+      }
+      speed();
+      addEventListener('load', speed);
+      addEventListener('resize', speed);
+      track.classList.add('moving');
+    })();
+  </script>
+</body>
+</html>

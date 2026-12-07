@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media | Lucy O’Brien</title>
+  <meta name="description" content="Lucy O’Brien, actor. New York.">
+  <meta property="og:title" content="Lucy O’Brien">
+  <meta property="og:image" content="img/headshot-red.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Libre+Caslon+Text:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="name" href="index.html">Lucy O’Brien</a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="media.html" aria-current="page">Media</a>
+      <a href="headshots-resume.html">Headshots &amp; Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- REEL: when your reel is ready, delete the two comment lines marked REEL,
+         and put the YouTube video ID (the part after youtu.be/) in both places below.
+    <section class="section">
+      <h2>Reel</h2>
+      <div class="clip">
+        <a class="video" href="https://www.youtube.com/watch?v=VIDEO_ID" data-id="VIDEO_ID" aria-label="Play reel">
+          <img src="https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    REEL -->
+
+    <section class="section">
+      <h2>Singing</h2>
+      <!-- To add a song: copy one <div class="clip"> block, then change the video ID
+           (the part after youtu.be/) in all three places, plus the song and show. -->
+      <div class="clips">
+        <div class="clip">
+          <a class="video" href="https://www.youtube.com/watch?v=XxzYOE6DUP4" data-id="XxzYOE6DUP4" aria-label="Play A Cockeyed Optimist">
+            <img src="https://i.ytimg.com/vi/XxzYOE6DUP4/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </a>
+          <p>A Cockeyed Optimist <span>South Pacific</span></p>
+        </div>
+        <div class="clip">
+          <a class="video" href="https://www.youtube.com/watch?v=2aToY46pZTk" data-id="2aToY46pZTk" aria-label="Play Someone Else’s Story">
+            <img src="https://i.ytimg.com/vi/2aToY46pZTk/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </a>
+          <p>Someone Else’s Story <span>Chess</span></p>
+        </div>
+        <div class="clip">
+          <a class="video" href="https://www.youtube.com/watch?v=t7q-M9MeBkM" data-id="t7q-M9MeBkM" aria-label="Play I Don’t Need a Roof">
+            <img src="https://i.ytimg.com/vi/t7q-M9MeBkM/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </a>
+          <p>I Don’t Need a Roof <span>Big Fish</span></p>
+        </div>
+        <div class="clip">
+          <a class="video" href="https://www.youtube.com/watch?v=KMpCvu6fcy4" data-id="KMpCvu6fcy4" aria-label="Play Here I Am">
+            <img src="https://i.ytimg.com/vi/KMpCvu6fcy4/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+          </a>
+          <p>Here I Am <span>Dirty Rotten Scoundrels</span></p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Shows a still image for each video and only loads YouTube's player when
+      // someone presses play, which keeps the page fast.
+      document.querySelectorAll('.video').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.id + '?autoplay=1&rel=0';
+          f.title = link.getAttribute('aria-label').replace('Play ', '');
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          link.replaceWith(f);
+          f.parentNode && f.parentNode.classList.add('playing');
+        });
+      });
+    </script>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Lucy O’Brien</span>
+      <span>New York, NY</span>
+    </div>
+  </footer>
+  <script>
+    // Sizes the name so it runs the full width of the page.
+    (function () {
+      var n = document.querySelector('.name');
+      function fit() {
+        n.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(n).fontSize);
+        n.style.fontSize = (size * n.parentNode.clientWidth / n.offsetWidth) + 'px';
+      }
+      fit();
+      if (document.fonts) document.fonts.ready.then(fit);
+      addEventListener('resize', fit);
+    })();
+  </script>
+  <script>
+    // Continuous photo strip: repeats the photos so the loop is seamless,
+    // and sets the speed from the strip's length. Skipped if the visitor
+    // has asked their device to reduce motion.
+    (function () {
+      var track = document.querySelector('.marquee .track');
+      if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      Array.prototype.slice.call(track.children).forEach(function (el) {
+        var copy = el.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.alt = '';
+        track.appendChild(copy);
+      });
+      function speed() {
+        track.style.animationDuration = (track.scrollWidth / 2 / 45) + 's';
+      }
+      speed();
+      addEventListener('load', speed);
+      addEventListener('resize', speed);
+      track.classList.add('moving');
+    })();
+  </script>
+</body>
+</html>

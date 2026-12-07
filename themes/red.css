@@ -1,0 +1,10 @@
+/* Red: matches the red-backdrop headshot */
+:root {
+  --bg: #a3291d;
+  --panel: #8f2217;
+  --ink: #fbefe7;
+  --muted: #f2c4b8;
+  --accent: #1f0f0c;
+  --line: rgba(251, 239, 231, .3);
+}
+.about-photo { background-image: url("../img/headshot-red.jpg"); }

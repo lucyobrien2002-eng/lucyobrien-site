@@ -1,0 +1,8 @@
+/* 4. Gloock: sharp, heavy serif in upper and lower case, warmer and more personal */
+@import url("https://fonts.googleapis.com/css2?family=Gloock&display=swap");
+:root {
+  --name-font: "Gloock", Georgia, serif;
+  --name-weight: 400; --name-stretch: 100%; --name-case: none; --name-tracking: -.02em;
+  --head-font: "Archivo", "Helvetica Neue", sans-serif;
+  --head-weight: 700; --head-stretch: 100%; --head-tracking: .08em;
+}

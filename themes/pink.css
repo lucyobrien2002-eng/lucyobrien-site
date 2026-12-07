@@ -1,0 +1,10 @@
+/* Pink: matches the pink-backdrop headshot (periwinkle top) */
+:root {
+  --bg: #f5cdd1;
+  --panel: #efbfc4;
+  --ink: #26203a;
+  --muted: #6e5a6c;
+  --accent: #4b65c4;
+  --line: rgba(38, 32, 58, .2);
+}
+.about-photo { background-image: url("../img/headshot-pink.jpg"); }

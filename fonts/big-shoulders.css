@@ -1,0 +1,8 @@
+/* 5. Big Shoulders Display: blocky industrial capitals, punchy and graphic */
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;900&display=swap");
+:root {
+  --name-font: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --name-weight: 900; --name-stretch: 100%; --name-case: uppercase; --name-tracking: 0;
+  --head-font: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --head-weight: 700; --head-stretch: 100%; --head-tracking: .1em;
+}

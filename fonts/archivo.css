@@ -1,0 +1,7 @@
+/* 1. Archivo Extra Condensed: tall, tight capitals, like a film poster billing block */
+:root {
+  --name-font: "Archivo", "Arial Narrow", sans-serif;
+  --name-weight: 800; --name-stretch: 62%; --name-case: uppercase; --name-tracking: -.01em;
+  --head-font: "Archivo", "Arial Narrow", sans-serif;
+  --head-weight: 700; --head-stretch: 85%; --head-tracking: .08em;
+}

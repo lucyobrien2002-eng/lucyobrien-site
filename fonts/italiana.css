@@ -1,0 +1,8 @@
+/* 6. Italiana: thin, widely spaced capitals, quiet and elegant */
+@import url("https://fonts.googleapis.com/css2?family=Italiana&display=swap");
+:root {
+  --name-font: "Italiana", "Didot", serif;
+  --name-weight: 400; --name-stretch: 100%; --name-case: uppercase; --name-tracking: .04em;
+  --head-font: "Archivo", "Helvetica Neue", sans-serif;
+  --head-weight: 600; --head-stretch: 100%; --head-tracking: .14em;
+}

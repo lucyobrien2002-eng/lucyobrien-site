@@ -1,0 +1,8 @@
+/* 3. Six Caps: extremely narrow capitals, very tall, like a theatre marquee */
+@import url("https://fonts.googleapis.com/css2?family=Six+Caps&display=swap");
+:root {
+  --name-font: "Six Caps", "Arial Narrow", sans-serif;
+  --name-weight: 400; --name-stretch: 100%; --name-case: uppercase; --name-tracking: .02em;
+  --head-font: "Archivo", "Arial Narrow", sans-serif;
+  --head-weight: 700; --head-stretch: 75%; --head-tracking: .1em;
+}
